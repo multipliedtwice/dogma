@@ -21,7 +21,7 @@ export const BookMarkup=memo(function BookMarkup({block,book,language,onNavigate
   const ref=useRef<HTMLDivElement>(null);
   useLayoutEffect(()=>{
     const root=ref.current;if(!root)return;
-    root.replaceChildren(DOMPurify.sanitize(block.html,{RETURN_DOM_FRAGMENT:true,USE_PROFILES:{html:true,svg:true,mathMl:true},ADD_ATTR:['data-asset','data-source-link'],FORBID_TAGS:['style','script','iframe','form','object','embed','audio','video'],FORBID_ATTR:['style','src','srcset','href','xlink:href']}));
+    root.replaceChildren(DOMPurify.sanitize(block.html,{RETURN_DOM_FRAGMENT:true,USE_PROFILES:{html:true,svg:true,mathMl:true},ADD_ATTR:['data-asset','data-source-link'],FORBID_TAGS:['style','script','iframe','form','object','embed','audio','video'],FORBID_ATTR:['style','src','srcset','href','xlink:href']})??'');
     root.querySelectorAll<HTMLElement>('[data-source-link]').forEach(link=>{link.setAttribute('role','link');link.setAttribute('tabindex','0');});
     let dispose=()=>{};const cancel=whenVisible(root,()=>{dispose=hydrateBookAssets(root,id=>asset('book_preview',id,book),translator(language)('imageMissing'));});return()=>{cancel();dispose();};
   },[block.html,book,language]);
